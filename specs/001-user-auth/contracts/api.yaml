@@ -1,0 +1,58 @@
+openapi: 3.0.0
+info:
+  title: Better Auth API
+  version: 1.0.0
+  description: Standard endpoints provided by better-auth library.
+paths:
+  /api/auth/sign-up/email:
+    post:
+      summary: Register with Email/Password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+                name:
+                  type: string
+  /api/auth/sign-in/email:
+    post:
+      summary: Login with Email/Password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+  /api/auth/sign-in/social:
+    post:
+      summary: Initiate Social Login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                provider:
+                  type: string
+                  enum: [github, google]
+  /api/auth/sign-out:
+    post:
+      summary: Logout
+  /api/auth/session:
+    get:
+      summary: Get Current Session
+      responses:
+        200:
+          description: Session data or null

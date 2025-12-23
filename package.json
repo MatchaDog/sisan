@@ -1,24 +1,21 @@
 {
-  "name": "sisan",
+  "name": "sisan-ai",
   "private": true,
   "scripts": {
-    "build": "turbo run build",
     "dev": "turbo run dev",
+    "build": "turbo run build",
     "lint": "turbo run lint",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
-    "check-types": "turbo run check-types"
+    "format": "turbo run format",
+    "db:push": "turbo run db:push --filter=backend",
+    "align:kreatr": "bun scripts/align-kreatr-deps.ts",
+    "smoke:kreatr": "bun run apps/frontend/scripts/smoke-kreatr.ts"
   },
-  "devDependencies": {
-    "prettier": "^3.6.2",
-    "turbo": "^2.6.1",
-    "typescript": "5.9.2"
-  },
-  "engines": {
-    "node": ">=18"
-  },
-  "packageManager": "bun@1.3.3",
   "workspaces": [
     "apps/*",
     "packages/*"
-  ]
+  ],
+  "devDependencies": {
+    "turbo": "latest"
+  },
+  "packageManager": "bun@1.1.9"
 }
